@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murad Device Manager - User Login</title>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:#080d18;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+.box{
+ width:100%;
+ max-width:390px;
+ background:#111c30;
+ padding:28px;
+ border-radius:16px;
+ border:1px solid #263752;
+}
+h2{text-align:center;color:#38bdf8}
+p{text-align:center;color:#94a3b8}
+input{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ background:#080d18;
+ color:white;
+ border:1px solid #334155;
+ border-radius:9px;
+}
+button{
+ width:100%;
+ padding:14px;
+ background:#0284c7;
+ color:white;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+ margin-top:12px;
+}
+a{color:#38bdf8}
+#message{
+ text-align:center;
+ font-size:13px;
+ margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>MURAD DEVICE MANAGER</h2>
+<p>User Login</p>
+
+<form id="loginForm">
+<input type="email" id="email"
+placeholder="Email Address" required>
+
+<input type="password" id="password"
+placeholder="Password" required>
+
+<button type="submit">LOGIN</button>
+</form>
+
+<div id="message"></div>
+
+<p>
+New user? <a href="register.html">Create Account</a>
+</p>
+</div>
+
+<script src="firebase.js"></script>
+
+<script>
+const form=document.getElementById("loginForm");
+const message=document.getElementById("message");
+
+form.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ message.textContent="Please wait...";
+
+ auth.signInWithEmailAndPassword(email,password)
+ .then(function(result){
+  if(result.user.uid==="A7dfAjwgFDMR3sSqbDPkzKz4K1g2"){
+   return auth.signOut().then(function(){
+    throw new Error("Please use Admin Login.");
+   });
+  }
+
+  window.location.href="user-dashboard.html";
+ })
+ .catch(function(error){
+  message.textContent=error.message;
+ });
+});
+</script>
+
+</body>
+</html>

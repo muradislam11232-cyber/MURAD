@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murad Device Manager</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fb;
+  color:#172033;
+}
+header{
+  background:#111c35;
+  color:white;
+  padding:17px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+header h2{margin:0;font-size:19px}
+header small{color:#b9c6df}
+.container{max-width:1050px;margin:auto;padding:20px}
+.welcome{
+  background:linear-gradient(120deg,#1746a2,#3478e5);
+  color:white;
+  padding:25px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+.welcome h2{margin:0 0 8px}
+.welcome p{margin:0;color:#e0eaff}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  gap:13px;
+  margin-bottom:22px;
+}
+.card{
+  background:white;
+  border-radius:13px;
+  padding:18px;
+  box-shadow:0 3px 12px #14213d0d;
+}
+.card .number{font-size:25px;font-weight:bold;margin-top:10px}
+.card small{color:#64748b}
+.section{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:18px;
+  box-shadow:0 3px 12px #14213d0d;
+}
+.section h3{margin-top:0}
+.primary{
+  display:inline-block;
+  background:#2463d4;
+  color:white;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:bold;
+}
+.device-empty{
+  text-align:center;
+  padding:28px 10px;
+  color:#64748b;
+}
+.device-empty .symbol{font-size:38px}
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+}
+.feature{
+  border:1px solid #e5eaf2;
+  border-radius:11px;
+  padding:15px;
+}
+.feature h4{margin:0 0 8px}
+.feature p{font-size:13px;color:#64748b;margin:0}
+.status{
+  display:inline-block;
+  background:#fff3d7;
+  color:#956000;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:12px;
+}
+.logout{
+  border:1px solid #ffffff66;
+  color:white;
+  background:transparent;
+  padding:9px 13px;
+  border-radius:8px;
+}
+footer{text-align:center;color:#8290a5;padding:20px;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>
+    <h2>MURAD DEVICE MANAGER</h2>
+    <small>Remote Controller Panel</small>
+  </div>
+  <button class="logout" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+
+  <section class="welcome">
+    <h2>স্বাগতম, <span id="userName">User</span>!</h2>
+    <p>তোমার অনুমোদিত ডিভাইসগুলো এখান থেকে পরিচালনা করতে পারবে।</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <small>মোট পেয়ার করা ফোন</small>
+      <div class="number">0</div>
+    </div>
+    <div class="card">
+      <small>Online ফোন</small>
+      <div class="number">0</div>
+    </div>
+    <div class="card">
+      <small>Offline ফোন</small>
+      <div class="number">0</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>আমার ডিভাইস</h3>
+
+    <div class="device-empty">
+      <div class="symbol">📱</div>
+      <h3>এখনো কোনো ফোন পেয়ার করা হয়নি</h3>
+      <p>প্রথমে যে ফোনটি যুক্ত করতে চাও, সেখানে আমাদের Android Companion App ইনস্টল করতে হবে। ফোনের মালিকের সম্মতি নিয়ে পেয়ারিং সম্পন্ন করতে হবে।</p>
+      <a class="primary" href="pair-device.html">+ নতুন ফোন পেয়ার করুন</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>ডিভাইস ম্যানেজমেন্ট</h3>
+
+    <div class="feature-grid">
+
+      <div class="feature">
+        <h4>📊 Device Information</h4>
+        <p>অনুমোদিত ফোনের মডেল, Android ভার্সন ও ব্যাটারি তথ্য।</p>
+        <span class="status">শিগগিরই চালু হবে</span>
+      </div>
+
+      <div class="feature">
+        <h4>⏱️ Screen Time</h4>
+        <p>অনুমতি দেওয়া থাকলে অ্যাপ ব্যবহার ও স্ক্রিন টাইম দেখা যাবে।</p>
+        <span class="status">শিগগিরই চালু হবে</span>
+      </div>
+
+      <div class="feature">
+        <h4>🔒 Remote Lock</h4>
+        <p>Android-এর অনুমোদিত Device Management সুবিধার মাধ্যমে নিয়ন্ত্রণ।</p>
+        <span class="status">শিগগিরই চালু হবে</span>
+      </div>
+
+      <div class="feature">
+        <h4>📲 App Management</h4>
+        <p>অনুমোদিত ডিভাইসে সমর্থিত অ্যাপ ব্যবস্থাপনা।</p>
+        <span class="status">শিগগিরই চালু হবে</span>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h3>অ্যাকাউন্ট তথ্য</h3>
+    <p><b>নাম:</b> <span id="profileName">Loading...</span></p>
+    <p><b>ইমেইল:</b> <span id="profileEmail">Loading...</span></p>
+    <p><b>User ID:</b> <span id="profileUid">Loading...</span></p>
+  </section>
+
+</main>
+
+<footer>
+  MURAD DEVICE MANAGER © 2026
+</footer>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="firebase.js"></script>
+
+<script>
+const ADMIN_UID = "A7dfAjwgFDMR3sSqbDPkzKz4K1g2";
+
+auth.onAuthStateChanged(function(user){
+
+  if(!user){
+    window.location.href = "user-login.html";
+    return;
+  }
+
+  if(user.uid === ADMIN_UID){
+    window.location.href = "admin.html";
+    return;
+  }
+
+  const name = user.displayName || "User";
+
+  document.getElementById("userName").textContent = name;
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileEmail").textContent = user.email || "Not available";
+  document.getElementById("profileUid").textContent = user.uid;
+});
+
+document.getElementById("logoutBtn").addEventListener("click",function(){
+  auth.signOut().then(function(){
+    window.location.href = "user-login.html";
+  }).catch(function(error){
+    alert("Logout error: " + error.message);
+  });
+});
+</script>
+
+</body>
+</html>
